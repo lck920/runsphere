@@ -3,6 +3,7 @@ import { Archivo, Outfit } from "next/font/google";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ThemeToggle from "@/components/ThemeToggle";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const body = Outfit({ variable: "--font-body", subsets: ["latin"] });
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* pb leaves room for the floating bottom nav */}
         <main className="mx-auto max-w-xl px-4 pt-3 pb-32">{children}</main>
         <Nav />
+        <Analytics />
       </body>
     </html>
   );
